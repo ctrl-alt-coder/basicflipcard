@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clickable Portrait Flip Card</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* Define the flip container */
+        .flip-card {
+            background-color: transparent;
+            width: 300px;
+            height: 200px;
+            perspective: 1000px; /* Essential for the 3D flip effect */
+            cursor: pointer; /* Indicate it's clickable */
+        }
+
+        /* This container is needed to position the front and back side */
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s; /* Smooth transition for the flip */
+            transform-style: preserve-3d; /* Keep the 3D perspective */
+        }
+
+        /* Do a vertical flip when the 'flipped' class is added */
+        .flip-card-inner.flipped {
+            transform: rotateX(180deg); /* Rotate vertically on X-axis */
+        }
+
+        /* Position the front and back side */
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden; /* Hide the back of the element when facing away */
+            backface-visibility: hidden; /* Standard property */
+            border-radius: 0.5rem; /* Tailwind-like rounded corners */
+            display: flex; /* Use flexbox for centering content */
+            align-items: center; /* Center vertically */
+            justify-content: center; /* Center horizontally */
+            font-family: 'Inter', sans-serif; /* Use Inter font */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08); /* Subtle shadow */
+            padding: 1rem; /* Tailwind p-4 */
+        }
+
+        /* Style the front side */
+        .flip-card-front {
+            background-color: #60a5fa; /* Tailwind blue-400 */
+            color: white;
+            font-size: 1.5rem; /* Tailwind text-2xl */
+        }
+
+        /* Style the back side */
+        .flip-card-back {
+            background-color: #34d399; /* Tailwind green-400 */
+            color: white;
+            transform: rotateX(180deg); /* Initially rotate the back side to be hidden vertically */
+            font-size: 1.125rem; /* Tailwind text-lg */
+        }
+    </style>
+    
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center font-sans">
+
+    <div class="flip-card" id="myFlipCard">
+        <div class="flip-card-inner">
+            <div class="flip-card-front">
+                <h2>Click Me!</h2>
+            </div>
+            <div class="flip-card-back">
+                <p>You clicked the card! This is the back side with more details.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get the flip card element by its ID
+        const flipCard = document.getElementById('myFlipCard');
+
+        // Add a click event listener to the flip card
+        flipCard.addEventListener('click', function() {
+            // Toggle the 'flipped' class on the inner card
+            this.querySelector('.flip-card-inner').classList.toggle('flipped');
+        });
+    </script>
+
+</body>
+</html>
+
+
